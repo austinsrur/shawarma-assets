@@ -1,0 +1,80 @@
+/* shawarma.com design layer v1 — counter-ticket identity */
+:root{--sx-ink:#1a110a;--sx-or:#E8520E;--sx-gold:#F5B83D;--sx-cream:#fbf8f4;--sx-paper:#fffdf8;--sx-mono:'DM Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+--sx-cone:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 14'%3E%3Crect x='4.4' y='0' width='1.2' height='14' rx='.6'/%3E%3Cpath d='M0 2.2h10L8.2 11H1.8z'/%3E%3C/svg%3E")}
+
+/* Paper grain on the cream page background */
+.sh-main,.sh-page-body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .1 0 0 0 0 .07 0 0 0 0 .04 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* Eyebrows: the thin rule + italic is replaced by a mono label with a little spit icon */
+.sh-eyebrow,.sh-eyebrow-gold{font-family:var(--sx-mono)!important;font-style:normal!important;font-weight:500!important;font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase!important;display:flex!important;width:fit-content;align-items:center;gap:9px}
+.sh-eyebrow::before,.sh-eyebrow-gold::before{content:""!important;width:10px!important;height:14px!important;flex:none;margin:0!important;border:0!important;background:currentColor!important;-webkit-mask:var(--sx-cone) center/contain no-repeat;mask:var(--sx-cone) center/contain no-repeat;opacity:1!important;transform:none!important}
+
+/* Section numbers (01, 02…) removed; heads get a skewer-dash rule */
+.sh-h2::before{content:none!important;display:none!important}
+.sh-section-head{border-bottom:0!important;position:relative}
+.sh-section-head::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:repeating-linear-gradient(90deg,var(--sx-ink) 0 10px,transparent 10px 16px);opacity:.55}
+
+/* FAQ: Q markers instead of numbers */
+.sh2-faq-item::before{content:"Q"!important;font-family:var(--sx-mono)!important;font-style:normal!important;font-weight:500!important;font-size:15px!important;color:#fff!important;background:var(--sx-or);width:28px;height:28px;border-radius:50%;display:inline-flex!important;align-items:center;justify-content:center;line-height:1!important;top:31px!important}
+
+/* Cards: printed menu cards with an offset ink shadow */
+.sh-card-1,.sh-fcard,.sh-gift-tile,.shx-pk{background:#fff!important;border:1.5px solid var(--sx-ink)!important;border-radius:10px!important;box-shadow:4px 4px 0 var(--sx-ink)!important;overflow:hidden;transition:transform .15s ease,box-shadow .15s ease!important}
+.sh-card-1:hover,.sh-fcard:hover,.sh-gift-tile:hover,.shx-pk:hover{transform:translate(-2px,-2px)!important;box-shadow:6px 6px 0 var(--sx-or)!important}
+.sh-card-1 .sh-img,.sh-card-1 [class*=sh-rimg]{border-radius:0!important;border-bottom:1.5px solid var(--sx-ink)}
+.sh-card-1 .sh-card-body{padding:14px 16px 16px!important}
+.sh-city-card-1{border:1.5px solid var(--sx-ink)!important;border-radius:10px!important;box-shadow:4px 4px 0 var(--sx-ink);transition:transform .15s,box-shadow .15s}
+.sh-city-card-1:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sx-or)}
+
+/* Chip links: ticket stubs instead of rounded pills */
+.sh-more-a,.shx-hl-a,.shx-gl a,.shx-gl li a{border:1.5px solid var(--sx-ink)!important;border-radius:4px!important;background:var(--sx-paper)!important;font-family:var(--sx-mono)!important;font-weight:500!important;font-size:13px!important;letter-spacing:-.01em;color:var(--sx-ink)!important;padding:7px 11px!important;text-decoration:none!important;transition:background .12s,color .12s}
+.sh-more-a:hover,.shx-hl-a:hover,.shx-gl a:hover{background:var(--sx-or)!important;color:#fff!important;border-color:var(--sx-or)!important}
+.sh-more-k{font-family:var(--sx-mono)!important;letter-spacing:.12em!important}
+
+/* Score card: a printed counter receipt */
+.sh-sc-card{background:var(--sx-paper)!important;color:var(--sx-ink)!important;border:1.5px solid var(--sx-ink)!important;border-radius:6px 6px 0 0!important;box-shadow:none!important;position:relative;margin-bottom:22px!important;
+-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 8px 0,transparent 7px,#000 7.5px) bottom left/16px 10px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 10px) no-repeat,radial-gradient(circle at 8px 0,transparent 7px,#000 7.5px) bottom left/16px 10px repeat-x;padding-bottom:34px!important}
+.sh-sc-card *{color:inherit}
+.sh-sc-card .sh-sc-overall-label{font-family:var(--sx-mono)!important;color:var(--sx-or)!important;letter-spacing:.16em!important}
+.sh-sc-card .sh-sc-overall-num{font-family:'Fraunces',Georgia,serif!important;color:var(--sx-ink)!important}
+.sh-sc-card .sh-sc-overall-out{color:#7a6a5c!important}
+.sh-sc-card .shc-note{color:#5b4c40!important}
+.sh-sc-card .shc-note a{color:var(--sx-or)!important}
+.sh-sc-card .shc-list,.sh-sc-card .shc-list *{font-family:var(--sx-mono)!important;font-size:13.5px!important}
+.sh-sc-card .shc-list>*{border-color:transparent!important;border-bottom:1.5px dashed rgba(26,17,10,.28)!important}
+.sh-sc-card [class*=shc] [class*=v],.sh-sc-card .shc-list b,.sh-sc-card .shc-list strong{color:var(--sx-ink)!important}
+
+/* Lede: no generic drop cap; a warm serif opener instead */
+.shx-lede::first-letter{float:none!important;font-size:inherit!important;line-height:inherit!important;margin:0!important;padding:0!important;color:inherit!important;font-family:inherit!important;font-weight:inherit!important}
+.shx-lede{font-family:'Fraunces',Georgia,serif!important;font-size:21px!important;line-height:1.5!important;color:var(--sx-ink)!important;font-weight:400!important}
+
+/* Recipe toolbar: drop duplicate buttons */
+.sh-jump.sh-pin{display:none!important}
+.sh-rtool a.sh-rtool-b[href^="#"]{display:none!important}
+
+/* Ranked list pages (built by design.js) */
+.sxr-list{display:grid;gap:18px;margin:8px 0 28px}
+.sxr{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:4px 18px;align-items:start;background:#fff;border:1.5px solid var(--sx-ink);border-radius:10px;box-shadow:4px 4px 0 var(--sx-ink);padding:18px 20px;transition:transform .15s,box-shadow .15s}
+.sxr:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--sx-or)}
+.sxr-n{grid-row:1/span 3;font:700 44px/0.9 'Fraunces',Georgia,serif;color:var(--sx-or);letter-spacing:-.04em}
+.sxr-name{margin:0!important;font:700 22px/1.2 'Fraunces',Georgia,serif!important}
+.sxr-name a{color:var(--sx-ink)!important;text-decoration:none!important;background:linear-gradient(var(--sx-gold),var(--sx-gold)) 0 92%/0 6px no-repeat;transition:background-size .2s}
+.sxr:hover .sxr-name a{background-size:100% 6px}
+.sxr-sc{grid-column:3;grid-row:1;font:500 13px/1 var(--sx-mono);background:var(--sx-ink);color:var(--sx-gold);padding:8px 10px;border-radius:6px;white-space:nowrap}
+.sxr-sc b{font-size:17px;color:#fff;font-weight:500}
+.sxr-meta{grid-column:2/span 2;margin:2px 0 0!important;font:500 12.5px/1.5 var(--sx-mono)!important;color:#6b5a4c!important;letter-spacing:.02em;text-transform:uppercase}
+.sxr-note{grid-column:2/span 2;margin:6px 0 0!important;font-size:15px!important;line-height:1.55!important;color:#3b2f26!important}
+.sh-tpl-rich .sxr-list p{margin-bottom:0}
+@media (max-width:479px){.sxr{grid-template-columns:40px minmax(0,1fr);padding:14px 14px 16px;gap:2px 12px}.sxr-n{font-size:32px;grid-row:1/span 2}.sxr-sc{grid-column:2;grid-row:2;justify-self:start;margin-top:6px}.sxr-meta,.sxr-note{grid-column:1/span 2}.sxr-name{font-size:19px!important}}
+
+/* City picks grid breathes on desktop */
+@media (min-width:768px){.shx-pk-g.shx-n4{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+.shx-pk{padding:16px 18px!important}
+
+/* Receipt legibility + list pages without the old white panel */
+.sh-sc-card .shc-list *,.sh-sc-card .shc-list{color:var(--sx-ink)!important;opacity:1!important}.sh-sc-card .shc-list>*>*:first-child{color:#4a3b2f!important}.sh-sc-card [class*=shc]{border-color:rgba(26,17,10,.18)!important}
+.sh-tpl-article:has(.sxr-list),.sh-tpl-rich:has(.sxr-list){background:transparent!important;padding:0!important;border:0!important;box-shadow:none!important}
+/* Dark heroes: torn-paper bottom edge */
+.sh-find-hero,.sh-cityhero{-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V9l-5-3-6 4-6-3-7 6-9-5-6 4-8-6-7 5-6-4L0 9z'/%3E%3C/svg%3E") bottom/60px 14px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 12px) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 14' preserveAspectRatio='none'%3E%3Cpath d='M0 0H60V9l-5-3-6 4-6-3-7 6-9-5-6 4-8-6-7 5-6-4L0 9z'/%3E%3C/svg%3E") bottom/60px 14px repeat-x}
+.sh-find-eyebrow,.sh-feat-ck,.sh-feat-k{font-family:var(--sx-mono)!important;font-style:normal!important;font-weight:500!important;font-size:12px!important;letter-spacing:.14em!important;text-transform:uppercase!important}
+.sh-find-eyebrow{display:flex!important;width:fit-content;align-items:center;gap:9px}
+.sh-find-eyebrow::before{content:''!important;width:10px!important;height:14px!important;flex:none;margin:0!important;border:0!important;background:currentColor!important;-webkit-mask:var(--sx-cone) center/contain no-repeat;mask:var(--sx-cone) center/contain no-repeat}
